@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niespodzianka dla Malwiny</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="bg-glows"></div>
+    <div class="bg-stars"></div>
+    <div id="sakura-container"></div>
+
+
+    <div class="book-container">
+        <div class="book">
+            
+            <div class="page" id="page1">
+                <div class="front">
+                    <div class="welcome-content">
+                        <h1>Cześć Malwina!</h1>
+                        <span class="translation">(Привет, Мальвина!)</span>
+                        
+                        <p>Ta strona została stworzona jako niespodzianka dla Ciebie... ✨</p>
+                        <span class="translation">(Эта страница была создана как сюрприз для тебя...)</span>
+                        
+                        <button class="next-btn" onclick="nextPage(1)">Otwórz książkę ➔</button>
+                        <span class="translation button-trans">(Открыть книгу)</span>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="page-content">
+                        <h2>Twoje pasje 🌸</h2>
+                        <span class="translation">(Твои увлечения)</span>
+                        
+                        <p>Książki, gotowanie, taniec i podróże...</p>
+                        <span class="translation">(Книги, готовка, танцы и путешествия...)</span>
+                        
+                        <button class="prev-btn" onclick="prevPage(1)" style="background-color: #aaa;">➔ Powrót</button>
+                        <span class="translation button-trans">(Назад)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page2">
+                <div class="front">
+                    <div class="page-content">
+                        <h2>Kiedy wypełniałaś ankietę... 📝</h2>
+                        <span class="translation">(Когда ты заполняла анкету...)</span>
+                        
+                        <p>Dowiedziałem się o Tobie czegoś nowego i bardzo ciekawego!</p>
+                        <span class="translation">(Я узнал о тебе кое-что новое и очень интересное!)</span>
+                        
+                        <div class="love-counter-box" onclick="clickHeart()">
+                            <div class="heart-icon">❤️</div>
+                            <div id="heart-counter-text">Wyślij serduszko: 0</div>
+                            <span class="translation" style="margin:0;">(Отправь сердечко)</span>
+                        </div>
+                        
+                        <button class="next-btn" onclick="nextPage(2)">Dalej ➔</button>
+                        <span class="translation button-trans">(Дальше)</span>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="page-content">
+                        <h2>Ulubiony film 🎬</h2>
+                        <span class="translation">(Любимый фильм)</span>
+                        
+                        <p>Wiem, że Twoim ulubionym filmem jest <b>„Dirty Dancing”</b>!</p>
+                        <span class="translation">(Я знаю, что твой любимый фильм — «Грязные танцы»!)</span>
+                        
+                        <button class="next-btn" onclick="nextPage(3)">Dalej ➔</button>
+                        <span class="translation button-trans">(Дальше)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page3">
+                <div class="front">
+                    <div class="page-content">
+                        <h2>Twoja muzyka 🎵</h2>
+                        <span class="translation">(Твоя музыка)</span>
+                        
+                        <p>Wiem, że uwielbiasz twórczość <b>Lady Pank</b> oraz <b>Dawida Podsiadło</b>.</p>
+                        <span class="translation">(Я знаю, что ты обожаешь творчество Lady Pank и Давида Подсядло.)</span>
+                        
+                        <audio id="music-player">
+                            <source id="music-source" src="" type="audio/mpeg">
+                        </audio>
+                        
+                        <div id="song-info" style="margin: 10px 0; font-weight: bold; color: #ff527b; min-height: 20px;">
+                            Gotowa na muzyczną niespodziankę?
+                        </div>
+
+
+                        <button id="music-ctrl-btn" class="next-btn" onclick="handleMusic()" style="background-color: #7b68ee;">Losuj piosenkę 🎲</button>
+                        <span id="music-ctrl-trans" class="translation button-trans">(Включить случайную песню)</span>
+                        
+                        <button class="prev-btn" onclick="prevPage(2)" style="background-color: #aaa; margin-top: 15px;">➔ Powrót</button>
+                        <span class="translation button-trans">(Назад)</span>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="page-content">
+                        <h2>Mała niespodzianka... ✨</h2>
+                        <span class="translation">(Маленький сюрприз...)</span>
+                        <p>Zajrzyj na następną stronę!</p>
+                        <span class="translation">(Загляни на следующую страницу!)</span>
+                        
+                        <button class="next-btn" onclick="nextPage(4)">Dalej ➔</button>
+                        <span class="translation button-trans">(Дальше)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page4">
+                <div class="front">
+                    <div class="page-content">
+                        <h2>Wiadomość dla Ciebie 🌟</h2>
+                        <span class="translation">(Пожелание для тебя)</span>
+                        
+                        <div class="compliment-box" style="margin: 20px 0; padding: 15px; border: 1px dashed #ffb6c1; border-radius: 10px; min-height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <p id="comp-pl" style="font-weight: bold; color: #d14770;">Kliknij przycisk poniżej...</p>
+                            <span id="comp-ru" class="translation" style="margin-bottom: 0; font-style: italic;">(Нажми на кнопку ниже...)</span>
+                        </div>
+
+
+                        <button class="next-btn" onclick="generateCompliment()" style="background-color: #4cd137;">Losuj życzenie 🌟</button>
+                        <span class="translation button-trans">(Получить случайное пожелание)</span>
+                        
+                        <button class="prev-btn" onclick="prevPage(3)" style="background-color: #aaa; margin-top: 15px;">➔ Powrót</button>
+                        <span class="translation button-trans">(Назад)</span>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="page-content">
+                        <h2>Kulinarny kącik Malwiny 👩‍🍳</h2>
+                        <span class="translation">(Кулинарный уголок Мальвины)</span>
+                        
+                        <p style="margin-bottom: 5px; font-weight: bold;">Słyszałem, że gotowanie to Twoja pasja!</p>
+                        <span class="translation" style="margin-bottom: 15px;">(Слышал, что готовка — это твоё увлечение!)</span>
+                        
+                        <button class="next-btn" onclick="nextPage(5)">Zobacz przepis ➔</button>
+                        <span class="translation button-trans">(Посмотреть рецепт)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page5">
+                <div class="front" style="padding: 15px; background: #fffbfb;">
+                    <div class="recipe-text-layout">
+                        <div class="recipe-bear-header">
+                            <div class="bear-avatar">🐻‍❄️👨‍🍳</div>
+                            <h2 class="recipe-main-title">CZOKOLADNE BROWNIE</h2>
+                        </div>
+                        <div class="recipe-section ingredients-box">
+                            <h3>Składniki:</h3>
+                            <ul>
+                                <li>• Duży, dojrzały banan — 1 sztuka</li>
+                                <li>• Jajko — 1 sztuka</li>
+                                <li>• Parówka czekoladowa bez cukru — 2 łyżki stołowe</li>
+                            </ul>
+                        </div>
+                        <div class="recipe-section steps-box">
+                            <h3>Przygotowanie:</h3>
+                            <ol>
+                                <li><span>1.</span> Rozgnieść banan widelcem.</li>
+                                <li><span>2.</span> Dodać pozostałe składniki, dokładnie przemieszać.</li>
+                                <li><span>3.</span> Wyłożyć folię do pieczenia na małą formę, wlać do niej ciasto.</li>
+                                <li><span>4.</span> Umieścić w piekarniku rozgrzanym do 180 °C na 20 minut.</li>
+                            </ol>
+                        </div>
+                        <div class="recipe-nav-buttons">
+                            <div class="nav-block">
+                                <button class="prev-btn" onclick="prevPage(4)">➔ Powrót</button>
+                                <span class="translation button-trans">(Назад)</span>
+                            </div>
+                            <div class="nav-block">
+                                <button class="next-btn" onclick="nextPage(5)">Dalej ➔</button>
+                                <span class="translation button-trans">(Дальше)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="back">
+                    <div class="page-content lock-page-content">
+                        <div id="lock-screen">
+                            <div class="lock-icon">🔒</div>
+                            <h2>Rozdział zablokowany</h2>
+                            <span class="translation">(Глава заблокирована)</span>
+                            <p style="margin-bottom: 10px; font-size: 0.9rem;">Wpisz hasło, aby otworzyć sekretną stronę:</p>
+                            
+                            <input type="password" id="secret-password" placeholder="Wpisz hasło..." class="password-input">
+                            <div id="password-error" style="color: #ff4757; font-size: 0.8rem; margin-top: 5px; display: none;">Niepoprawne hasło! (Неверный пароль!)</div>
+                            
+                            <button class="next-btn" onclick="checkSecretPassword()" style="background-color: #ff4757; margin-top: 15px;">Otwórz kłódkę 🔓</button>
+                            <span class="translation button-trans">(Открыть замок)</span>
+                        </div>
+                        
+                        <div id="secret-content" style="display: none; width: 100%; height: 100%; overflow-y: auto; text-align: left; padding: 10px 5px;">
+                            <h2 style="text-align: center; color: #d14770; font-size: 1.5rem; margin-bottom: 15px;">Chciałbym Ci coś powiedzieć... ❤️</h2>
+                            
+                            <div class="final-letter">
+                                <p style="margin-bottom: 10px;">Chciałbym Cię bliżej poznać. Dowiedzieć się, jak brzmi Twój głos, jak wyglądasz i po prostu spędzić z Tobą więcej czasu.</p>
+                                <span class="translation" style="margin-bottom: 15px;">(Я бы хотел с тобой познакомиться. Ну, узнать тебя лучше в том смысле, чтобы узнать твой голос, как ты выглядишь, и так далее.)</span>
+                                
+                                <p style="margin-bottom: 10px;">Nie wiem, co jeszcze mogę teraz powiedzieć, ale tworzenie tej strony dla Ciebie było dla mnie niesamowicie interesujące i sprawiło mi wielką radość.</p>
+                                <span class="translation" style="margin-bottom: 5px;">(Ну а так не знаю, что ещё сейчас сказать, мне было очень интересно делать этот сайт для тебя.)</span>
+                            </div>
+                        </div>
+
+
+                        <button class="prev-btn" onclick="prevPage(5)" style="background-color: #aaa; margin-top: 20px;">➔ Powrót</button>
+                        <span class="translation button-trans">(Назад)</span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
